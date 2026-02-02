@@ -78,3 +78,40 @@ See the [design document](docs/ARCHITECTURE.md) for the full explanation of how 
 ## License
 
 MIT
+
+## LangChain/LangGraph Integration (Optional)
+
+The system includes optional LangChain integration for those using the LangChain ecosystem.
+
+### Install
+
+```bash
+pip install -r requirements-langchain.txt
+```
+
+### Usage
+
+**LangChain Memory:**
+```python
+from agent_memory import MemorySystem
+from agent_memory.langchain_adapter import AgentMemoryRetriever
+
+memory = MemorySystem()
+langchain_memory = AgentMemoryRetriever(memory)
+
+# Use in chains
+from langchain.chains import ConversationChain
+
+chain = ConversationChain(
+    llm=llm,
+    memory=langchain_memory
+)
+```
+
+**LangGraph Workflow:**
+```python
+# See examples/langchain/langgraph_workflow.py
+# Demonstrates task routing with memory-backed agent selection
+```
+
+**Core system remains dependency-free** — LangChain is completely optional.
